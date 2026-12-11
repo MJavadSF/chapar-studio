@@ -115,7 +115,7 @@ jobs:
           quiet() {
             name=$1; shift
             if "$@" > out.log 2>&1; then echo "✓ $name"; return; fi
-            echo "::error title=$name failed::$(grep -E 'Found [0-9]+ error|Tests +[0-9]|FAIL|error TS[0-9]+|e2e passed|AssertionError' out.log | sed -E 's/\(.*//' | sort -u | head -12 | tr '\n' ' ')"
+            echo "::error title=$name failed::$(grep -E 'Found [0-9]+ error|Tests +[0-9]|FAIL|error TS[0-9]+|e2e.* passed|passed —|AssertionError|TimeoutError|strict mode violation|^Error: ' out.log | sed -E 's/\(.*//' | sort -u | head -12 | tr '\n' ' ')"
             exit 1
           }
           quiet Lint pnpm lint
