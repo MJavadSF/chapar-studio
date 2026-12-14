@@ -3,7 +3,8 @@
 <h1 align="center">chapar://</h1>
 
 <p align="center"><b>A fast, private API client for the desktop.</b><br>
-Build requests, test them, chain them and share them — without an account, without a cloud.</p>
+Build requests, test them, load-test them, chain them into flows and share them — no account needed, no cloud
+required.</p>
 
 <p align="center">
   <a href="https://github.com/MJavadSF/chapar-studio/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/MJavadSF/chapar-studio?label=download&color=2f6fed"></a>
@@ -21,8 +22,13 @@ Build requests, test them, chain them and share them — without an account, wit
   history are files on your computer; secrets are encrypted with your system keychain.
 - **Fast to start, fast to use.** Open the app and send a request. Search everything with `Ctrl/⌘ K`, and every
   action has a shortcut.
-- **Tests without scripts.** Write checks like _status is 200_ or _`$.user.id` exists_ by clicking — Chapar even
-  suggests them from a response. Pass values to the next request without code.
+- **Tests without scripts.** Write checks like _status is 200_, _`$.user.id` exists_ or _the body matches this
+  JSON Schema_ by clicking — Chapar even suggests them from a response. Run them for every row of a CSV file, keep
+  a report of each run, and export it for CI.
+- **Load testing built in.** Put a request or a folder under many virtual users — constant, ramp-up, stress, spike
+  or soak — and watch p95, errors and requests per second live, with pass/fail conditions.
+- **Knows your API's values.** When the docs don't list what `eventType` can be, write it down once: every field
+  with that name offers the values in a list, types use them, and tests can check them.
 - **Brings your work with it.** Import from Postman, Insomnia, HTTPie Desktop, OpenAPI / Swagger, HAR or cURL in one
   drop — and choose which folder the requests go into.
 
@@ -38,25 +44,34 @@ Build requests, test them, chain them and share them — without an account, wit
 | **Responses** | Pretty, Tree (JSON and XML), Raw, Table and Chart views; HTML, image, SVG and PDF previews; cookies and timing; clear error cards with a suggested fix; compare with the previous run |
 | **Types** | Models from a response in TypeScript, Zod, JSON Schema, Kotlin, Python, Java, Spring Boot, Go, C#, Swift and PHP |
 | **Ask AI** | Explain, debug or write tests for a request — secrets hidden first; in Claude, ChatGPT or Gemini, or with your own key or a local Ollama model |
-| **Testing** | Declarative tests, suggested from a response; extract values into variables; collection runner; **Flow** view of chained requests |
+| **Testing** | Declarative tests, suggested from a response — including _is one of_ and _matches a JSON Schema_ with exact error locations; extract values into variables; collection runner with **data files** (CSV or JSON, one run per row) and a **report** of every run (HTML, JSON, JUnit XML) |
+| **Load tests** | Virtual users on this computer: constant, ramp-up, stress, spike and soak patterns; live requests/s, p50–p99, errors and status codes per second and per request; conditions such as _p95 < 500 ms_ and _errors < 1%_ that pass, fail or stop the test early |
+| **Flows** | Build API flows on a canvas: requests, If / Switch / For each / Parallel / Wait, variables, checks and logs (pick a field of an earlier response with a click); Realtime runs or a step-by-step **Simulation** over a network map, with breakpoints |
+| **Enums** | The values a field may take, per folder, found for you in responses; offered in query, headers, forms, the JSON tree and the body editor; used by types, tests and docs |
+| **Compare** | Two requests side by side — as written or as sent — and any response with the previous run |
 | **Mock server** | Serves the examples you saved, locally, so the front end can work before the back end is ready |
 | **Network** | Simulated 4G / 3G / offline, cookie jar, system or custom proxy, custom CA, client certificates (mTLS), HTTP/2 |
 | **Import** | Postman (collections and environments), Insomnia v4 / v5, HTTPie Desktop, OpenAPI 3 / Swagger 2 (JSON or YAML), HAR, cURL, Chapar |
 | **Export** | Chapar, Collection v2.1, Markdown API docs; code for cURL, fetch, got-api-engine, axios, Python, OkHttp, RestTemplate, HTTPie and Go |
-| **Comfort** | History, console, drag and drop, dark and light themes, confirmation before anything is deleted, in-app updates |
+| **Sync (optional)** | End-to-end encrypted sync through your own GitHub repository, WebDAV, S3, a shared folder, or your company's Chapar Server with team spaces — or none at all |
+| **Comfort** | History, console, find and replace in every editor, `Ctrl/⌘ /` for every shortcut, search in Settings, drag and drop, dark and light themes (plus an Islands beta), confirmation before anything is deleted, in-app updates |
 
 <table>
   <tr>
+    <td><img src="assets/load-test.png" alt="Load test"><br><sub><b>Load tests with live numbers and pass/fail conditions</b></sub></td>
+    <td><img src="assets/reports.png" alt="Run reports"><br><sub><b>Data-driven runs and their reports</b></sub></td>
+  </tr>
+  <tr>
+    <td><img src="assets/enums.png" alt="Enums"><br><sub><b>Enums: the values a field may take, found in responses</b></sub></td>
     <td><img src="assets/tests.png" alt="Tests without scripts"><br><sub><b>Tests without scripts</b></sub></td>
-    <td><img src="assets/flow.png" alt="Flow view"><br><sub><b>Flow: see how requests feed each other</b></sub></td>
   </tr>
   <tr>
+    <td><img src="assets/flow.png" alt="Flows"><br><sub><b>Flows: requests, logic and data on a canvas</b></sub></td>
     <td><img src="assets/mock-server.png" alt="Mock server"><br><sub><b>Local mock server</b></sub></td>
-    <td><img src="assets/search.png" alt="Search everything"><br><sub><b>Search everything with Ctrl/⌘ K</b></sub></td>
   </tr>
   <tr>
+    <td><img src="assets/search.png" alt="Search everything"><br><sub><b>Search everything with Ctrl/⌘ K</b></sub></td>
     <td><img src="assets/chart.png" alt="Chart view"><br><sub><b>Table and chart views of a response</b></sub></td>
-    <td><img src="assets/workspace-light.png" alt="Light theme"><br><sub><b>Light theme</b></sub></td>
   </tr>
 </table>
 
@@ -123,10 +138,12 @@ without your click, and you can turn checking off in **Settings → About**.
 
 ## Privacy
 
-- No account, no sign-in, no analytics.
-- Your collections, environments and history stay on your computer.
+- No account needed, no analytics.
+- Your collections, environments and history stay on your computer. Sync is optional, and what it sends is
+  encrypted with your password before it leaves your computer.
 - Secret variables are encrypted with your system keychain.
-- The only network call Chapar makes on its own is the update check to GitHub — and you can turn it off.
+- Apart from sync you turned on, the only network call Chapar makes on its own is the update check to GitHub — and
+  you can turn it off.
 
 ## FAQ
 
@@ -134,8 +151,12 @@ without your click, and you can turn checking off in **Settings → About**.
 
 **Does it work offline?** Yes. Everything runs locally; you only need a network to reach the API you are testing.
 
-**Can I share collections with my team?** Export as a Chapar or Postman v2.1 file and share it however you like —
-in Git, a chat or a drive. Markdown docs are one click away too.
+**Can I share collections with my team?** Turn on sync through a shared GitHub repository, WebDAV, S3 or folder,
+or use your company's Chapar Server with team spaces. Or export as a Chapar or Postman v2.1 file and share it however
+you like. Markdown docs are one click away too.
+
+**How big a load can it make?** Up to 1,000 virtual users from your computer — enough to find slow endpoints, error
+spikes and limits early. For a full-scale benchmark, run a dedicated load generator near the server.
 
 **Where do I report a problem or ask for a feature?** Open an
 [issue](https://github.com/MJavadSF/chapar-studio/issues) in this repository.
