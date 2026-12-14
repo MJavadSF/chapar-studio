@@ -18,31 +18,59 @@ Free · no account · Windows, macOS and Linux · your data stays on your comput
 
 ## How Chapar compares
 
+Every feature of Chapar, side by side.
+
 |  | **Chapar** | **Postman** | **Insomnia** | **HTTPie Desktop** | **Swagger UI / Editor** |
 | --- | :---: | :---: | :---: | :---: | :---: |
-| **Basics** |  |  |  |  |  |
+| **Getting started** |  |  |  |  |  |
 | Full use without an account | ✅ | ⚠️ lightweight client only | ⚠️ Scratch Pad only | ✅ | ✅ |
 | Your data stays on your computer by default | ✅ | ⚠️ local Git folders, after sign-in | ⚠️ depends on the storage you pick | ⚠️ synced when signed in | ✅ |
-| Collections and environments | ✅ | ✅ | ✅ | ✅ | — |
+| App for Windows, macOS and Linux | ✅ | ✅ | ✅ | ✅ | ⚠️ in the browser |
+| **Sending requests** |  |  |  |  |  |
+| REST: JSON, XML, form, multipart, binary bodies | ✅ JSON and XML trees too | ✅ | ✅ | ✅ | ⚠️ from a spec |
+| GraphQL | ✅ | ✅ | ✅ | ✅ | — |
 | WebSocket, gRPC | ✅ | ✅ | ✅ | — | — |
-| Socket.IO, Server-Sent Events, MQTT | ✅ | ⚠️ some | ⚠️ some | — | — |
+| Socket.IO, Server-Sent Events, MQTT, STOMP | ✅ | ⚠️ some | ⚠️ some | — | — |
+| Auth: Bearer, Basic, API key, OAuth 2.0 | ✅ per request or from the folder | ✅ more types | ✅ | ⚠️ no OAuth 2.0 flow | ✅ from the spec |
+| Environments, globals, `{{$uuid}}`-style values | ✅ | ✅ | ✅ | ✅ | — |
+| Secrets kept encrypted on your computer | ✅ system keychain | ✅ Local Vault | ✅ secret variables | ⚠️ masked | — |
+| Turn repeated values into variables in one click | ✅ | — | — | — | — |
+| Proxy, custom CA, client certificates, HTTP/2 | ✅ | ✅ | ✅ | — | — |
+| Simulated slow network (4G / 3G / offline) | ✅ | — | — | — | — |
+| Code snippets | ✅ cURL, fetch, axios, Python, Go… | ✅ | ✅ | ✅ | ⚠️ cURL |
+| **Reading responses** |  |  |  |  |  |
+| Pretty, tree, raw and preview (HTML, images, PDF) | ✅ | ✅ | ✅ | ✅ | ⚠️ |
+| Table and chart of a JSON response | ✅ no code | ⚠️ Visualizer, in code | ⚠️ JSONPath filter | — | — |
+| Timing of each phase, p50 / p95 | ✅ | ✅ | ✅ timeline | — | — |
+| Compare two requests side by side | ✅ as sent or as written | — | — | — | — |
+| Search across requests, history and commands | ✅ | ✅ | ⚠️ filter | ⚠️ | — |
 | **Testing** |  |  |  |  |  |
 | Tests | ✅ by clicking, no code | ✅ JavaScript | ✅ JavaScript | — | — |
-| Check a body against a JSON Schema | ✅ by clicking, says where it breaks | ⚠️ in JavaScript | ⚠️ write it yourself in scripts | — | — |
+| Pass a value from one response to the next request | ✅ by clicking | ✅ scripts | ✅ | — | — |
+| Check a body against a JSON Schema | ✅ says where it breaks | ⚠️ in JavaScript | ⚠️ in scripts | — | — |
+| Run a whole collection | ✅ | ✅ | ✅ | — | — |
 | Run with a CSV / JSON data file | ✅ | ✅ | ✅ | — | — |
 | Reports of each run (HTML, JSON, JUnit) | ✅ in the app | ✅ with its CLI | ⚠️ CLI text and JSON | — | — |
-| Load tests (many users at once) | ✅ 5 patterns, pass/fail conditions | ✅ limited runs per plan | — | — | — |
+| **Load tests** (many users at once) | ✅ 5 patterns, pass/fail rules, live charts | ✅ limited runs per plan | — | — | — |
 | Visual flow of chained requests | ✅ with a network simulation | ✅ Flows | — | — | — |
 | **Knowing your API** |  |  |  |  |  |
 | A field's type and allowed values, offered and checked as you type | ✅ | — | — | — | — |
+| An editor that explains a field when you point at it | ✅ | — | — | — | ⚠️ in the spec |
 | Types / models from a response or a body | ✅ 13 languages | — | — | — | — |
 | Mock server | ✅ local | ✅ cloud | ✅ | — | — |
-| Simulated slow network (4G / 3G / offline) | ✅ | — | — | — | — |
 | AI assistant | ✅ your key, a local model or a chat app; secrets hidden first | ✅ Postman AI (credits) | ⚠️ some tasks | ✅ requests from plain language | — |
 | OpenAPI design and publishing | ⚠️ import, Markdown docs | ✅ | ✅ | — | ✅ its focus |
-| **Moving in** |  |  |  |  |  |
+| **Working together** |  |  |  |  |  |
+| Sync between your computers | ✅ encrypted, on your GitHub, WebDAV, S3 or a folder | ✅ Postman cloud | ✅ its cloud or Git | ✅ its cloud | — |
+| A team server on your own machines | ✅ Chapar Server: spaces, roles, team secrets | ⚠️ Private Cloud, run by Postman | — | — | — |
+| **Moving in and out** |  |  |  |  |  |
 | Imports Postman, Insomnia, OpenAPI, HAR, cURL | ✅ all | ⚠️ most | ⚠️ most | ⚠️ some | ⚠️ OpenAPI only |
 | Imports HTTPie Desktop exports | ✅ | — | — | ✅ | — |
+| Exports a Postman collection and Markdown docs | ✅ | ✅ | ⚠️ its format, HAR | ⚠️ its format | — |
+| Backups you can restore | ✅ everything in one file | ⚠️ export your data | ⚠️ export | ⚠️ export | — |
+| **Everyday** |  |  |  |  |  |
+| Light / dark, color palettes, fonts, a macOS look | ✅ | ⚠️ light / dark | ✅ themes | ⚠️ light / dark | — |
+| Command palette, right-click menus, keyboard in the sidebar | ✅ | ✅ | ✅ | ✅ | — |
 | **Price** | **Free** | Free plan, paid teams | Free plan, paid teams | Free | Free, open source |
 
 <sub>✅ yes · ⚠️ partly · — not offered or not found in its documentation. Checked against each product's public
