@@ -51,7 +51,7 @@ Every feature of Chapar, side by side.
 | Run a whole collection | ✅ | ✅ | ✅ | — | — |
 | Run with a CSV / JSON data file | ✅ | ✅ | ✅ | — | — |
 | Reports of each run (HTML, JSON, JUnit) | ✅ in the app | ✅ with its CLI | ⚠️ CLI text and JSON | — | — |
-| **Load tests** (many users at once) | ✅ 5 patterns, pass/fail rules, live charts | ✅ limited runs per plan | — | — | — |
+| **Load tests** (many users at once) | ✅ 5 patterns, pass/fail rules, live charts | ✅ virtual users, live metrics | — | — | — |
 | Visual flow of chained requests | ✅ with a network simulation | ✅ Flows | — | — | — |
 | **Knowing your API** |  |  |  |  |  |
 | A field's type and allowed values, offered and checked as you type | ✅ | — | — | — | — |
