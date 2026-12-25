@@ -27,11 +27,19 @@ Every feature of Chapar, side by side.
 | Your data stays on your computer by default | ✅ | ⚠️ local Git folders, after sign-in | ⚠️ depends on the storage you pick | ⚠️ synced when signed in | ✅ |
 | App for Windows, macOS and Linux | ✅ | ✅ | ✅ | ✅ | ⚠️ in the browser |
 | **Sending requests** |  |  |  |  |  |
-| REST: JSON, XML, form, multipart, binary bodies | ✅ JSON and XML trees too | ✅ | ✅ | ✅ | ⚠️ from a spec |
-| GraphQL | ✅ | ✅ | ✅ | ✅ | — |
+| REST: JSON, XML, form, multipart, binary bodies | ✅ JSON and XML trees, NDJSON, MessagePack, gzip | ✅ | ✅ | ✅ | ⚠️ from a spec |
+| GraphQL, with the server's schema | ✅ search it, use a query in one click | ✅ | ✅ | ✅ completion | — |
+| SOAP from a WSDL | ✅ pick an operation, the envelope is written | ✅ import | ✅ import | — | — |
+| JSON-RPC 2.0: batches, notifications | ✅ a form | ⚠️ as a JSON body | ⚠️ as a JSON body | ⚠️ as a JSON body | — |
 | WebSocket, gRPC | ✅ | ✅ | ✅ | — | — |
 | Socket.IO, Server-Sent Events, MQTT, STOMP | ✅ | ⚠️ some | ⚠️ some | — | — |
-| Auth: Bearer, Basic, API key, OAuth 2.0 | ✅ per request or from the folder | ✅ more types | ✅ | ⚠️ no OAuth 2.0 flow | ✅ from the spec |
+| SignalR hubs, gRPC-Web | ✅ | — | — | — | — |
+| MCP servers (tools for AI assistants) | ✅ | ✅ | ✅ | — | — |
+| Receive webhooks | ✅ on your computer, checks signatures | ✅ a public address, paid plans | — | — | — |
+| Auth: Bearer, Basic, API key, OAuth 2.0 | ✅ per request or from the folder | ✅ | ✅ | ⚠️ no OAuth 2.0 | ✅ from the spec |
+| Auth: Digest, AWS Signature, OAuth 1.0, Hawk, signed JWT | ✅ | ✅ and NTLM, Akamai, ASAP | ⚠️ and NTLM; no JWT signing found | — | — |
+| Fetch every page of a list as one answer | ✅ no code | ⚠️ in scripts | ⚠️ in scripts | — | — |
+| Repeat a request until the answer is ready | ✅ no code | ⚠️ in scripts | ⚠️ in scripts | — | — |
 | Environments, globals, `{{$uuid}}`-style values | ✅ | ✅ | ✅ | ✅ | — |
 | Secrets kept encrypted on your computer | ✅ system keychain | ✅ Local Vault | ✅ secret variables | ⚠️ masked | — |
 | Turn repeated values into variables in one click | ✅ | — | — | — | — |
@@ -58,11 +66,11 @@ Every feature of Chapar, side by side.
 | An editor that explains a field when you point at it | ✅ | — | — | — | ⚠️ in the spec |
 | Types / models from a response or a body | ✅ 13 languages | — | — | — | — |
 | Mock server | ✅ local | ✅ cloud | ✅ | — | — |
-| AI assistant | ✅ your key, a local model or a chat app; secrets hidden first | ✅ Postman AI (credits) | ⚠️ some tasks | ✅ requests from plain language | — |
+| AI assistant | ✅ your key, a local model, a chat app or your company's models; secrets hidden first | ✅ Postman AI (credits) | ⚠️ some tasks | ✅ requests from plain language | — |
 | OpenAPI design and publishing | ⚠️ import, Markdown docs | ✅ | ✅ | — | ✅ its focus |
 | **Working together** |  |  |  |  |  |
 | Sync between your computers | ✅ encrypted, on your GitHub, WebDAV, S3 or a folder | ✅ Postman cloud | ✅ its cloud or Git | ✅ its cloud | — |
-| A team server on your own machines | ✅ Chapar Server: spaces, roles, team secrets | ⚠️ Private Cloud, run by Postman | — | — | — |
+| A team server on your own machines | ✅ Chapar Server: spaces, roles, team secrets, policies | ⚠️ Private Cloud, run by Postman | — | — | — |
 | **Moving in and out** |  |  |  |  |  |
 | Imports Postman, Insomnia, OpenAPI, HAR, cURL | ✅ all | ⚠️ most | ⚠️ most | ⚠️ some | ⚠️ OpenAPI only |
 | Imports HTTPie Desktop exports | ✅ | — | — | ✅ | — |
@@ -74,18 +82,77 @@ Every feature of Chapar, side by side.
 | **Price** | **Free** | Free plan, paid teams | Free plan, paid teams | Free | Free, open source |
 
 <sub>✅ yes · ⚠️ partly · — not offered or not found in its documentation. Checked against each product's public
-documentation in November and December 2026; products change, so see their sites for the latest.</sub>
+documentation in November and December 2026 (last: December 25); products change, so see their sites for the latest.</sub>
 
 **In short:** Postman for teams that live in a shared cloud workspace, Swagger for designing and publishing OpenAPI
 specs, Insomnia for an open-source client with Git or cloud sync, HTTPie for the same tool in the terminal and on
 the desktop. **Chapar** when you want everything on your machine, tests without code, load tests and flows built
-in, and an editor that knows what each field of your API may hold.
+in, 15 kinds of request, and an editor that knows what each field of your API may hold.
 
 ## Features
 
 <table>
 <tr>
-<td width="52%"><img src="assets/tests.png" alt="Tests"></td>
+<td width="52%"><img src="assets/kinds.png" alt="The 15 kinds of request"></td>
+<td>
+
+### Fifteen kinds of request
+**For:** every API you meet, in one window with the same variables, tests and runs.
+
+**How:** open the list at the left of the address: HTTP, GraphQL, SOAP, JSON-RPC, WebSocket, Socket.IO, SignalR, STOMP,
+MQTT, Server-Sent Events, HTTP stream, Webhook, gRPC, gRPC-Web and MCP.
+
+</td>
+</tr>
+<tr>
+<td><img src="assets/graphql.png" alt="GraphQL schema"></td>
+<td>
+
+### GraphQL that knows the server
+**For:** writing a query without the docs open.
+
+**How:** the **Schema** tab lists every query, mutation and subscription. **Use** writes it with its fields and variables;
+the editor completes and checks as you type. SOAP does the same from a WSDL.
+
+</td>
+</tr>
+<tr>
+<td><img src="assets/pages.png" alt="Fetch all pages"></td>
+<td>
+
+### Every page, or until it is ready
+**For:** a list spread over many pages, or a job that takes a while.
+
+**How:** in the request's **Settings**, turn on **Fetch all pages** or **Repeat until**. When a server says there is a next
+page, Chapar offers it under the answer.
+
+</td>
+</tr>
+<tr>
+<td><img src="assets/mcp.png" alt="Tools of an MCP server"></td>
+<td>
+
+### MCP servers
+**For:** trying the tools an AI assistant would use, before it does.
+
+**How:** choose **MCP**, give an address or a command, and connect. Pick a tool, fill its arguments, run it.
+
+</td>
+</tr>
+<tr>
+<td><img src="assets/webhook.png" alt="A webhook that arrived"></td>
+<td>
+
+### Webhooks
+**For:** seeing what a service really sends you.
+
+**How:** choose **Webhook** and press **Listen**. Each request shows with its headers, body and whether its signature is
+valid; **Make a request from this** lets you send it again.
+
+</td>
+</tr>
+<tr>
+<td><img src="assets/tests.png" alt="Tests"></td>
 <td>
 
 ### Tests without code
@@ -193,14 +260,14 @@ as written or as sent.
 </td>
 </tr>
 <tr>
-<td><img src="assets/types.png" alt="Types from a response"></td>
+<td><img src="assets/types.png" alt="Code and types"></td>
 <td>
 
-### Types in 13 languages
-**For:** models for your front end or back end without typing them.
+### Code in 9 languages, types in 13
+**For:** the request in your own code, and models without typing them.
 
-**How:** the response's **Types** view (or **Types** next to a JSON body) — TypeScript, Zod, JSON Schema, Kotlin,
-Python, Java, Spring Boot, Go, C#, Swift, PHP and more. Your fields' allowed values become real enums.
+**How:** **Code** beside the request's tabs. On the left cURL, fetch, axios, Python, Kotlin, Java, Go…, then TypeScript,
+Zod, JSON Schema, Kotlin, Python, Java, Spring Boot, Go, C#, Swift and PHP. Your fields' allowed values become real enums.
 
 </td>
 </tr>
@@ -244,13 +311,14 @@ HTML, images and PDF.
 
 | | For | How |
 | --- | --- | --- |
-| **Realtime** | Live APIs | WebSocket, Socket.IO, SSE, MQTT, STOMP and gRPC from the protocol menu, with a live message log |
+| **Realtime** | Live APIs | WebSocket, Socket.IO, SignalR, SSE, HTTP streams, MQTT, STOMP and gRPC, with a live message log; an AI model's stream reads as one text |
 | **Environments** | Switching between staging and production | Variables per environment, globals and `{{$uuid}}`-style values; secrets kept in your system keychain |
-| **Auth** | Signing requests | Bearer, Basic, API key, OAuth 2.0 — per request or inherited from the folder |
+| **Auth** | Signing requests | Bearer, Basic, API key, OAuth 2.0 (in your browser, with PKCE), JWT, Digest, AWS, OAuth 1.0, Hawk — per request or once for the folder |
 | **Network** | Testing on a bad connection | Simulated 4G / 3G / offline, proxies, custom CA, client certificates, HTTP/2 |
-| **Ask AI** | Explaining an error or writing tests | Your own key, a local model or a chat app — secrets are hidden first |
+| **Ask AI** | Explaining an error or writing tests | Your own key, a local model, a chat app, or the models your company offers — secrets are hidden first |
 | **Import / export** | Bringing your work in, sharing it | Drop a Postman, Insomnia, HTTPie, OpenAPI, HAR or cURL file; export Chapar, Collection v2.1, Markdown docs or code |
-| **Sync** | The same collections on every computer | Optional, end-to-end encrypted, through your GitHub, WebDAV, S3, a folder or your company's Chapar Server |
+| **Sync** | The same collections on every computer | Optional: encrypted with your password on your GitHub, WebDAV, S3 or a folder; or your company's Chapar Server, with an account of your own beside it |
+| **Updates** | The newest version | One click on Windows, macOS and Linux; nothing installs without it |
 
 ## Download
 
