@@ -83,14 +83,28 @@ jobs:
           echo "Nothing new to build."
           echo "build=false" >> "$GITHUB_OUTPUT"
 
+  # Everything after the plan runs side by side; a release is published only when all of it passed.
   check:
-    name: Lint, typecheck, tests, e2e
+    name: ${{ matrix.name }}
     needs: plan
     if: needs.plan.outputs.build == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 25
     concurrency:
-      group: check-${{ needs.plan.outputs.sha }}
+      group: check-${{ needs.plan.outputs.sha }}-${{ matrix.name }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Lint, typecheck, tests
+          - name: End-to-end 1
+            shard: 1/4
+          - name: End-to-end 2
+            shard: 2/4
+          - name: End-to-end 3
+            shard: 3/4
+          - name: End-to-end 4
+            shard: 4/4
     steps:
       - uses: actions/checkout@v7
         with:
@@ -118,25 +132,38 @@ jobs:
             echo "::error title=$name failed::$(grep -E 'Found [0-9]+ error|Tests +[0-9]|FAIL|error TS[0-9]+|e2e.* passed|passed —|AssertionError|TimeoutError|strict mode violation|^Error: ' out.log | sed -E 's/\(.*//' | sort -u | head -12 | tr '\n' ' ')"
             exit 1
           }
-          quiet Lint pnpm lint
-          quiet Typecheck pnpm typecheck
-          quiet Tests pnpm test
-          quiet "End-to-end" pnpm test:e2e
+          if [ -n "${{ matrix.shard }}" ]; then
+            quiet "End-to-end ${{ matrix.shard }}" pnpm --filter @chapar/desktop test:e2e --shard ${{ matrix.shard }}
+          else
+            quiet Lint pnpm lint
+            quiet Typecheck pnpm typecheck
+            quiet Tests pnpm test
+          fi
 
   package:
-    name: Installers (${{ matrix.os }})
-    needs: [plan, check]
+    name: Installers (${{ matrix.name }})
+    needs: plan
+    if: needs.plan.outputs.build == 'true'
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
         include:
-          - os: macos-15-intel
+          # A Mac for each kind of processor: each builds, installs and updates its own.
+          - name: macOS, Apple silicon
+            os: macos-15
             target: package:mac
-          - os: windows-latest
+            arch: arm64
+          - name: macOS, Intel
+            os: macos-15-intel
+            target: package:mac
+            arch: x64
+          - name: Windows
+            os: windows-latest
             target: package:win
-          - os: ubuntu-latest
+          - name: Linux
+            os: ubuntu-latest
             target: package:linux
     permissions:
       contents: write
@@ -173,6 +200,8 @@ jobs:
           if [ -z "$x" ]; then echo "::error::This runner has no Xcode 26"; exit 1; fi
           sudo xcode-select -s "$x/Contents/Developer"
       - run: pnpm --filter @chapar/desktop ${{ matrix.target }}
+        env:
+          CHAPAR_ARCH: ${{ matrix.arch && format('--{0}', matrix.arch) || '' }}
       # The installed app, not the dev build: it starts and works without the parts left out to save space
       # (this runner has no GPU, so it also proves the window draws without the software-GPU fallback).
       - name: Smoke test the packed app
@@ -215,7 +244,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           shopt -s nullglob
-          files=( *.dmg *.zip *.exe *.AppImage *.deb *.blockmap latest*.yml beta*.yml )
+          # Each Mac lists its own files; the publish job makes one list of the two.
+          for f in latest-mac.yml beta-mac.yml; do [ ! -f "$f" ] || mv "$f" "part-${{ matrix.arch }}-$f"; done
+          files=( *.dmg *.zip *.exe *.AppImage *.deb *.blockmap latest*.yml beta*.yml part-*.yml )
           [ ${#files[@]} -gt 0 ] || { echo "::error::No installers were built"; exit 1; }
           gh release upload "${{ needs.plan.outputs.tag }}" "${files[@]}" --repo "$RELEASES_REPO" --clobber
       # Not a release: a private pre-release in the source repository, one per branch, replaced every time.
@@ -239,7 +270,7 @@ jobs:
             gh release view "$TAG" >/dev/null
           gh api -X PATCH "repos/$GH_REPO/git/refs/tags/$TAG" -f sha="$SHA" -F force=true >/dev/null
           gh release edit "$TAG" --title "Test build: $REF" --notes "$notes" >/dev/null
-          case "$RUNNER_OS" in macOS) mine='\.(dmg|zip)$' ;; Windows) mine='\.exe$' ;; *) mine='\.(AppImage|deb)$' ;; esac
+          case "$RUNNER_OS" in macOS) mine='-${{ matrix.arch }}\.(dmg|zip)$' ;; Windows) mine='\.exe$' ;; *) mine='\.(AppImage|deb)$' ;; esac
           for old in $(gh release view "$TAG" --json assets -q '.assets[].name' | grep -E "$mine" || true); do
             printf '%s\n' "${files[@]}" | grep -qxF "$old" || gh release delete-asset "$TAG" "$old" --yes
           done
@@ -248,7 +279,7 @@ jobs:
 
   release:
     name: Publish release
-    needs: [plan, package]
+    needs: [plan, check, package]
     if: needs.plan.outputs.release == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -269,6 +300,22 @@ jobs:
           TAG="${{ needs.plan.outputs.tag }}"
           gh api "repos/$SOURCE_REPO/git/ref/tags/$TAG" >/dev/null 2>&1 || \
             gh api "repos/$SOURCE_REPO/git/refs" -f ref="refs/tags/$TAG" -f sha="${{ needs.plan.outputs.sha }}" >/dev/null
+      - name: One update list for both kinds of Mac
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.plan.outputs.tag }}
+        run: |
+          mkdir parts && gh release download "$TAG" --repo "$RELEASES_REPO" --dir parts --pattern 'part-*.yml'
+          for feed in latest-mac.yml beta-mac.yml; do
+            [ -f "parts/part-x64-$feed" ] || continue
+            # The Intel list, with the files of the Apple silicon one after its own.
+            sed -n '/^files:/,/^path:/{/^  /p}' "parts/part-arm64-$feed" > more.txt
+            [ -s more.txt ] || { echo "::error::The Apple silicon build listed no files"; exit 1; }
+            awk 'FNR==NR {more = more $0 "\n"; next} /^path:/ {printf "%s", more} {print}' more.txt "parts/part-x64-$feed" > "$feed"
+            [ "$(grep -c '^  - url: ' "$feed")" -eq 4 ] || { echo "::error::The Mac update list is not complete"; exit 1; }
+            gh release upload "$TAG" "$feed" --repo "$RELEASES_REPO" --clobber
+          done
+          for f in parts/*.yml; do gh release delete-asset "$TAG" "$(basename "$f")" --repo "$RELEASES_REPO" --yes; done
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
