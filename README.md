@@ -1,6 +1,9 @@
-<p align="center"><img src="assets/icon.png" width="104" alt="Chapar"></p>
-
-<h1 align="center">chapar://</h1>
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/stamp-dark.png">
+    <img src="assets/stamp-light.png" width="900" alt="Chapar">
+  </picture>
+</h1>
 
 <p align="center"><b>The private API client that also tests, load-tests and explains your API.</b><br>
 Free · no account · Windows, macOS and Linux · your data stays on your computer</p>
