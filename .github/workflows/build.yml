@@ -150,12 +150,14 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          # A Mac for each kind of processor: each builds, installs and updates its own.
+          # The two kinds of Mac are built side by side, both on Intel runners: the Apple silicon ones are short on
+          # capacity and may never pick a job up. So the Intel app is also installed and updated here; the other is
+          # built, signed and verified.
           - name: macOS, Apple silicon
-            # On macOS 15 for Apple silicon, Xcode 26's actool crashes while it builds the icon.
-            os: macos-26
+            os: macos-15-intel
             target: package:mac
             arch: arm64
+            cross: true
           - name: macOS, Intel
             os: macos-15-intel
             target: package:mac
@@ -201,8 +203,18 @@ jobs:
           if [ -z "$x" ]; then echo "::error::This runner has no Xcode 26"; exit 1; fi
           sudo xcode-select -s "$x/Contents/Developer"
       - run: pnpm --filter @chapar/desktop ${{ matrix.target }}
+        if: ${{ !matrix.cross }}
         env:
           CHAPAR_ARCH: ${{ matrix.arch && format('--{0}', matrix.arch) || '' }}
+      - name: Build for the other processor
+        if: matrix.cross
+        working-directory: apps/desktop
+        env:
+          ELECTRON_BUILDER_COMPRESSION_LEVEL: "9"
+        run: |
+          pnpm exec electron-vite build
+          pnpm exec electron-builder --config electron-builder.yml --publish never --mac --${{ matrix.arch }}
+          node scripts/sign-update.mjs
       # The installed app, not the dev build: it starts and works without the parts left out to save space
       # (this runner has no GPU, so it also proves the window draws without the software-GPU fallback).
       - name: Smoke test the packed app
