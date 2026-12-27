@@ -67,25 +67,28 @@ Every feature of Chapar, side by side.
 | **Knowing your API** |  |  |  |  |  |
 | A field's type and allowed values, offered and checked as you type | ✅ | — | — | — | — |
 | An editor that explains a field when you point at it | ✅ | — | — | — | ⚠️ in the spec |
+| Docs beside each request, written as in a word processor | ✅ fields, samples and responses filled in from the request | ✅ | ⚠️ Markdown notes | — | ⚠️ from the spec |
+| Docs as a file: web page, PDF, Word, Markdown | ✅ secrets covered | ⚠️ a page it publishes | ⚠️ HTML, with a plugin | — | ⚠️ a web page |
 | Types / models from a response or a body | ✅ 13 languages | — | — | — | — |
 | Mock server | ✅ local | ✅ cloud | ✅ | — | — |
 | AI assistant | ✅ your key, a local model, a chat app or your company's models; secrets hidden first | ✅ Postman AI (credits) | ⚠️ some tasks | ✅ requests from plain language | — |
-| OpenAPI design and publishing | ⚠️ import, Markdown docs | ✅ | ✅ | — | ✅ its focus |
+| OpenAPI design and publishing | ⚠️ import, docs as files | ✅ | ✅ | — | ✅ its focus |
 | **Working together** |  |  |  |  |  |
 | Sync between your computers | ✅ encrypted, on your GitHub, WebDAV, S3 or a folder | ✅ Postman cloud | ✅ its cloud or Git | ✅ its cloud | — |
 | A team server on your own machines | ✅ Chapar Server: spaces, roles, team secrets, policies | ⚠️ Private Cloud, run by Postman | — | — | — |
 | **Moving in and out** |  |  |  |  |  |
 | Imports Postman, Insomnia, OpenAPI, HAR, cURL | ✅ all | ⚠️ most | ⚠️ most | ⚠️ some | ⚠️ OpenAPI only |
 | Imports HTTPie Desktop exports | ✅ | — | — | ✅ | — |
-| Exports a Postman collection and Markdown docs | ✅ | ✅ | ⚠️ its format, HAR | ⚠️ its format | — |
+| Exports a Postman collection | ✅ | ✅ | ⚠️ its format, HAR | ⚠️ its format | — |
 | Backups you can restore | ✅ everything in one file | ⚠️ export your data | ⚠️ export | ⚠️ export | — |
 | **Everyday** |  |  |  |  |  |
 | Light / dark, color palettes, fonts, a macOS look | ✅ | ⚠️ light / dark | ✅ themes | ⚠️ light / dark | — |
 | Command palette, right-click menus, keyboard in the sidebar | ✅ | ✅ | ✅ | ✅ | — |
+| Tokens covered while you share your screen | ✅ everywhere, with one key | ⚠️ secret variables | ⚠️ secret variables | ⚠️ secret variables | — |
 | **Price** | **Free** | Free plan, paid teams | Free plan, paid teams | Free | Free, open source |
 
 <sub>✅ yes · ⚠️ partly · — not offered or not found in its documentation. Checked against each product's public
-documentation in November and December 2026 (last: December 25); products change, so see their sites for the latest.</sub>
+documentation in November and December 2026 (last: December 27); products change, so see their sites for the latest.</sub>
 
 **In short:** Postman for teams that live in a shared cloud workspace, Swagger for designing and publishing OpenAPI
 specs, Insomnia for an open-source client with Git or cloud sync, HTTPie for the same tool in the terminal and on
@@ -151,6 +154,43 @@ page, Chapar offers it under the answer.
 
 **How:** choose **Webhook** and press **Listen**. Each request shows with its headers, body and whether its signature is
 valid; **Make a request from this** lets you send it again.
+
+</td>
+</tr>
+<tr>
+<td><img src="assets/docs.png" alt="A collection's docs page"></td>
+<td>
+
+### Docs that write half of themselves
+**For:** telling the next person what a service does, while you still have it open.
+
+**How:** open **Docs** under a collection and write, as in a word processor. Type `/` to insert fields, code samples,
+responses, allowed values or a Send button from your requests; they are never out of date. Have it in Word already?
+**Open Word file**.
+
+</td>
+</tr>
+<tr>
+<td><img src="assets/docs-fields.png" alt="A request with its docs beside it"></td>
+<td>
+
+### Docs that help you send
+**For:** filling in a request without asking around.
+
+**How:** the **Docs** tab beside a response lists every field, when it is required and what it means. Click an allowed value
+to put it in the body; when something required is missing, Chapar says so and adds it.
+
+</td>
+</tr>
+<tr>
+<td><img src="assets/docs-share.png" alt="Shared docs in a browser"></td>
+<td>
+
+### Docs to hand to anyone
+**For:** a teammate, a client or a partner who doesn't have Chapar.
+
+**How:** **Share** saves a web page, PDF, Word or Markdown file. The web page works without the internet, and its
+**Open in Chapar** button gives them the requests too. Tokens and passwords are covered.
 
 </td>
 </tr>
@@ -298,13 +338,25 @@ HTML, images and PDF.
 </td>
 </tr>
 <tr>
+<td><img src="assets/presentation.png" alt="Presentation mode"></td>
+<td>
+
+### Presentation mode
+**For:** sharing your screen, not your tokens.
+
+**How:** `Ctrl/⌘ Shift P` covers tokens, passwords and keys everywhere: fields, responses, headers, the console and code.
+Sending and copying work as always.
+
+</td>
+</tr>
+<tr>
 <td><img src="assets/search.png" alt="Search everything"></td>
 <td>
 
 ### Search everything
 **For:** getting anywhere without the mouse.
 
-**How:** `Ctrl/⌘ K` finds requests, history and actions; `Ctrl/⌘ /` lists every shortcut.
+**How:** `Ctrl/⌘ K` finds requests, history and actions; `Ctrl/⌘ /` lists every shortcut and lets you change them.
 
 </td>
 </tr>
@@ -317,9 +369,11 @@ HTML, images and PDF.
 | **Realtime** | Live APIs | WebSocket, Socket.IO, SignalR, SSE, HTTP streams, MQTT, STOMP and gRPC, with a live message log; an AI model's stream reads as one text |
 | **Environments** | Switching between staging and production | Variables per environment, globals and `{{$uuid}}`-style values; secrets kept in your system keychain |
 | **Auth** | Signing requests | Bearer, Basic, API key, OAuth 2.0 (in your browser, with PKCE), JWT, Digest, AWS, OAuth 1.0, Hawk — per request or once for the folder |
+| **Tabs** | Many requests at once | Pin the ones you always need; group the rest by hand or by collection, with a name and a color |
+| **Sample collection** | Looking around first | A small shop that answers on your computer, with docs, tests and values passed along |
 | **Network** | Testing on a bad connection | Simulated 4G / 3G / offline, proxies, custom CA, client certificates, HTTP/2 |
 | **Ask AI** | Explaining an error or writing tests | Your own key, a local model, a chat app, or the models your company offers — secrets are hidden first |
-| **Import / export** | Bringing your work in, sharing it | Drop a Postman, Insomnia, HTTPie, OpenAPI, HAR or cURL file; export Chapar, Collection v2.1, Markdown docs or code |
+| **Import / export** | Bringing your work in, sharing it | Drop a Postman, Insomnia, HTTPie, OpenAPI, HAR or cURL file; export one request or whole collections as Chapar or Collection v2.1, or share them as docs |
 | **Sync** | The same collections on every computer | Optional: encrypted with your password on your GitHub, WebDAV, S3 or a folder; or your company's Chapar Server, with an account of your own beside it |
 | **Updates** | The newest version | One click on Windows, macOS and Linux; nothing installs without it |
 
