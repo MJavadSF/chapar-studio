@@ -152,7 +152,8 @@ jobs:
         include:
           # A Mac for each kind of processor: each builds, installs and updates its own.
           - name: macOS, Apple silicon
-            os: macos-15
+            # On macOS 15 for Apple silicon, Xcode 26's actool crashes while it builds the icon.
+            os: macos-26
             target: package:mac
             arch: arm64
           - name: macOS, Intel
