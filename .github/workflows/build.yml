@@ -269,7 +269,9 @@ jobs:
           gh release view "$TAG" >/dev/null 2>&1 || \
             gh release create "$TAG" --prerelease --target "$SHA" --title "Test build: $REF" --notes "$notes" || \
             gh release view "$TAG" >/dev/null
-          gh api -X PATCH "repos/$GH_REPO/git/refs/tags/$TAG" -f sha="$SHA" -F force=true >/dev/null
+          # Two builds may move the tag at the same moment: then it is there already.
+          gh api -X PATCH "repos/$GH_REPO/git/refs/tags/$TAG" -f sha="$SHA" -F force=true >/dev/null 2>&1 || \
+            { sleep 5; [ "$(gh api "repos/$GH_REPO/git/ref/tags/$TAG" --jq .object.sha)" = "$SHA" ]; }
           gh release edit "$TAG" --title "Test build: $REF" --notes "$notes" >/dev/null
           case "$RUNNER_OS" in macOS) mine='-${{ matrix.arch }}\.(dmg|zip)$' ;; Windows) mine='\.exe$' ;; *) mine='\.(AppImage|deb)$' ;; esac
           for old in $(gh release view "$TAG" --json assets -q '.assets[].name' | grep -E "$mine" || true); do
