@@ -144,6 +144,9 @@ jobs:
       CSC_IDENTITY_AUTO_DISCOVERY: "false"
       CHAPAR_GITHUB_CLIENT_ID: ${{ vars.CHAPAR_GITHUB_CLIENT_ID }}
       CHAPAR_GITHUB_CLIENT_SECRET: ${{ secrets.CHAPAR_GITHUB_CLIENT_SECRET }}
+      # Signs the update feeds: the app takes updates signed with this key only. A release without it fails.
+      CHAPAR_UPDATE_KEY: ${{ secrets.CHAPAR_UPDATE_KEY }}
+      CHAPAR_RELEASE: ${{ needs.plan.outputs.release }}
     steps:
       - uses: actions/checkout@v7
         with:
